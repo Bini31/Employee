@@ -1,0 +1,45 @@
+
+<!--<div class="container mt-5 p-5 text-center border border-2 border-primary w-50" >-->
+<!--    <h4>View Books</h4>-->
+<!--</div>-->
+{% extends 'base.html' %}
+{% block content %}
+<div class="container  mx-auto mt-5 mb-5 pt-5  text-center border border-2 border-dark">
+    <h3 class="p-3">View Employee</h3>
+    <table class="table table-bordered table-dark ">
+        <tr>
+            <th>Id</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone_Number</th>
+              <th>Designation</th>
+              <th>Salary</th>
+            <th>Image</th>
+        </tr>
+
+    {% for i in employee %}
+   <tr>
+       <td><img src="{{i.image.url}}" height="80px" width="80px"></td>
+      <td>{{i.emp_id}}</td>
+       <td>{{i.emp_name}}</td>
+       <td>{{i.email}}</td>
+       <td>{{i.phone_number}}</td>
+       <td>{{i.designation}}</td>
+       <td>{{i.salary}}</td>
+
+        </tr>
+    {% endfor %}
+
+</table>
+<!--    <ol>-->
+<!--        {% for i in book %}-->
+<!--        <li>Book Details</li>-->
+<!--        <ul>-->
+<!--            <li>Title&#45;&#45;{{i.title}}</li>-->
+<!--            <li>Author&#45;&#45;{{i.author}}</li>-->
+<!--            <li>Price&#45;&#45;{{i.price}}</li>-->
+<!--        </ul>-->
+<!--        {% endfor %}-->
+<!--    </ol>-->
+</div>
+{% endblock %}
